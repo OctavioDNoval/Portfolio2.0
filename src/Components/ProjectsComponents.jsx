@@ -80,6 +80,15 @@ export const ProjectsComponents = () => {
 			liveUrl: "",
 			desc: "Proyecto profesional - Solucion integral || Sistema de automatizacion de deudas, asignacion de clientes a productos, Notidicacion automaticas por mail, Dashboard analitico en tiempo real, etc. Backend: Spring Boot 3 + Spring Security + JWT, ORM: MapStruct + JPA/Hibernate, Base de datos: MySQL con transacciones ACID, Frontend: React 18 con arquitectura modular. Impactos de negocio: Reduccion de morosidad del 40% mediante recordatorios automaticos, Tiempo de gestion administrativo reducido en 60%",
 		},
+		{
+			id: 10,
+			title: "Zentro, lleva tus finanzas",
+			techStack: ["React.js", "Tailwind", "Dexie.js"],
+			image: "/images/Projects/zentro.webp",
+			gitUrl: "https://github.com/OctavioDNoval/Zentro",
+			liveUrl: "https://zentro-pay.vercel.app/",
+			desc: "PWA para gestión de finanzas personales. Permite registrar ingresos fijos y variables, controlar gastos diarios y recurrentes, categorizar transacciones, visualizar dashboards con resúmenes mensuales, y administrar ahorros con múltiples monedas. Funciona offline, se instala como app en el celular, y maneja ciclos mensuales automáticos.",
+		},
 	];
 
 	return (

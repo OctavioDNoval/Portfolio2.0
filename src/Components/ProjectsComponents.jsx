@@ -3,16 +3,6 @@ import { ProjectCard } from "./UI/ProjectCard";
 export const ProjectsComponents = () => {
 	const projects = [
 		{
-			id: 1,
-			title:
-				"Sistema de Gestión de Inventario para Supermercado - Proyecto academico Java core",
-			techStack: ["Java", "JSON"],
-			image: "/images/Projects/utn-mdp.webp",
-			gitUrl: "https://github.com/OctavioDNoval/TP_FINAL",
-			liveUrl: "",
-			desc: "Trabajo final para la materia laboratorio III de la facultad, un sistema de gestion de inventario en Java, arquitectura basada en POO con persistencia en JSON",
-		},
-		{
 			id: 2,
 			title: "Top Deck Importados Landing con Carrito dinamico",
 			techStack: ["HTML", "CSS", "JavaScript", "Netlify"],
@@ -38,30 +28,6 @@ export const ProjectsComponents = () => {
 			gitUrl: "https://github.com/OctavioDNoval/EntregaFinalCoderHouse",
 			liveUrl: "",
 			desc: "Trabajo final para el curso de Desarrollo de aplicaciones enm CoderHouse, simula un eccomerce de ropa, con funcionalidades basicas. Desarrollo mobile con React Native, Backend serverless con Fiorebase (Firestore, Auth), persistencia offline con SQLite, estado global con Redux Toolkit",
-		},
-		{
-			id: 7,
-			title: "Front Top Deck",
-			techStack: [
-				"React.js",
-				"React Router",
-				"Context API",
-				"CSS3",
-				"JavaScript ES6+",
-			],
-			image: "/images/Projects/TopDeckFront.png",
-			gitUrl: "https://github.com/OctavioDNoval/Front-Top-Deck",
-			liveUrl: "",
-			desc: "Front-End para un eccomerce de venta de productos TCG, SPA con React 18 + React Router, estado global con Context API, diseño responsive con CSS Grid / Flexbox, Integracion completa con API REST",
-		},
-		{
-			id: 8,
-			title: "API REST Top Deck",
-			techStack: ["JWT", "Spring Boot", "Hibernate", "MySQL"],
-			image: "/images/Projects/ApiTopDeck.png",
-			gitUrl: "https://github.com/OctavioDNoval/API-top-deck",
-			liveUrl: "",
-			desc: "API REST con autenticacion, CRUD completo, API REST con Spring Boot 3. , autenticacion JWT + Spring Security, Base de datos MySQL con triggers de auditoria, sistemas de roles y permisos",
 		},
 		{
 			id: 9,

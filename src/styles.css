@@ -427,20 +427,8 @@ header{
 
 #skills{
     flex-direction: column;
-    gap: 96px;
-}
-
-.skills-card-container{
-    display: flex;
-    width: 70%;
-    gap: 32px;
-    
-}
-
-@media screen and (max-width:760px) {
-    .skills-card-container{
-        flex-direction: column;
-    }
+    gap: 48px;
+    padding-bottom: 64px;
 }
 
 /*---------------------------CONTACT COMPONENT---------------------------*/

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ContactForm } from "./UI/ContactForm";
 import { Send, Mail, Phone, MapPin } from "lucide-react";
 import { SocialPlate } from "./UI/SocialPlate";
@@ -5,11 +6,23 @@ import { SocialPlate } from "./UI/SocialPlate";
 export const ContactComponent = () => {
 	return (
 		<section id="contact" className="section">
-			<div className="section-title-container" data-reveal="up">
+			<motion.div
+				className="section-title-container"
+				initial={{ opacity: 0, y: 30 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true, margin: "-60px" }}
+				transition={{ duration: 0.6, ease: "easeOut" }}
+			>
 				<h2 className="section-title">Contactame!</h2>
-			</div>
+			</motion.div>
 			<div className="contact-cards-section ">
-				<div className="form-container card-hover" data-reveal="left">
+				<motion.div
+					className="form-container card-hover"
+					initial={{ opacity: 0, x: -50 }}
+					whileInView={{ opacity: 1, x: 0 }}
+					viewport={{ once: true, margin: "-60px" }}
+					transition={{ duration: 0.6, ease: "easeOut" }}
+				>
 					<div className="form-title-container">
 						<div className="form-title-icon">
 							<Send color="white" size={28} />
@@ -17,8 +30,14 @@ export const ContactComponent = () => {
 						<h3 className="form-title">Enviame un mensaje</h3>
 					</div>
 					<ContactForm />
-				</div>
-				<div className="contact-cards" data-reveal="right" style={{ transitionDelay: "0.2s" }}>
+				</motion.div>
+				<motion.div
+					className="contact-cards"
+					initial={{ opacity: 0, x: 50 }}
+					whileInView={{ opacity: 1, x: 0 }}
+					viewport={{ once: true, margin: "-60px" }}
+					transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+				>
 					<div className="contact-info-card card-hover">
 						<h3 className="contact-info-title">Info. de Contacto</h3>
 						<ul className="contact-info-list">
@@ -63,7 +82,7 @@ export const ContactComponent = () => {
 						<h4>Disponible para nuevos proyectos</h4>
 						<p>Actualmente acepto nuevos proyectos y colaboraciones</p>
 					</div>
-				</div>
+				</motion.div>
 			</div>
 		</section>
 	);

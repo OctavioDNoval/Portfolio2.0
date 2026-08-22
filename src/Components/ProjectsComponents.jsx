@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ProjectCard } from "./UI/ProjectCard";
 
 export const ProjectsComponents = () => {
@@ -93,15 +94,20 @@ export const ProjectsComponents = () => {
 
 	return (
 		<section id="projects" className="section">
-			<div className="section-title-container" data-reveal="up">
+			<motion.div
+				className="section-title-container"
+				initial={{ opacity: 0, y: 30 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true, margin: "-60px" }}
+				transition={{ duration: 0.6, ease: "easeOut" }}
+			>
 				<h2 className="section-title">Proyectos Destacados</h2>
-			</div>
+			</motion.div>
 			<div className="projects-cards-container">
 				{projects.map((p, i) => (
 					<ProjectCard
 						key={p.id}
-						data-reveal="up"
-						style={{ transitionDelay: `${i * 0.1}s` }}
+						index={i}
 						title={p.title}
 						techStack={p.techStack}
 						image={p.image}

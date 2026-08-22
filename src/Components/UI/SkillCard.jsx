@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Code2, Server, Database } from "lucide-react";
 
 const iconMap = {
@@ -6,15 +7,17 @@ const iconMap = {
 	"Bases de datos": Database,
 };
 
-export const SkillCard = ({ title, stack, ...props }) => {
+export const SkillCard = ({ title, stack, index = 0 }) => {
 	const cleanTitle = title.replace(/[^\w\s]/g, "").trim();
 	const Icon = iconMap[cleanTitle] || Code2;
 
 	return (
-		<article
-			className={`skill-card ${props.className || ""}`}
-			data-reveal={props["data-reveal"] || undefined}
-			style={props.style || undefined}
+		<motion.article
+			className="skill-card"
+			initial={{ opacity: 0, y: 40 }}
+			whileInView={{ opacity: 1, y: 0 }}
+			viewport={{ once: true, margin: "-60px" }}
+			transition={{ duration: 0.6, delay: index * 0.12, ease: "easeOut" }}
 		>
 			<div className="skill-card-header">
 				<div className="skill-card-icon">
@@ -24,12 +27,12 @@ export const SkillCard = ({ title, stack, ...props }) => {
 			</div>
 			<div className="skill-card-divider" />
 			<ul className="skill-card-list">
-				{stack.map((s, index) => (
-					<li key={index} className="skill-card-list-item">
+				{stack.map((s, i) => (
+					<li key={i} className="skill-card-list-item">
 						{s}
 					</li>
 				))}
 			</ul>
-		</article>
+		</motion.article>
 	);
 };

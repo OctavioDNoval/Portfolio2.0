@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Mail, Download } from "lucide-react";
 import { SocialPlate } from "./UI/SocialPlate";
 
@@ -5,12 +6,22 @@ export const HomeComponent = ({ name, lastname }) => {
 	return (
 		<section id="inicio" className="section">
 			<div className="home-container">
-				<div className="home-img-container">
+				<motion.div
+					className="home-img-container"
+					initial={{ opacity: 0, scale: 0.85 }}
+					animate={{ opacity: 1, scale: 1 }}
+					transition={{ duration: 0.8, ease: "easeOut" }}
+				>
 					<div className="img-container">
 						<img src="/images/profile-pic.webp" alt="Profile Pic" />
 					</div>
-				</div>
-				<div className="home-info-container">
+				</motion.div>
+				<motion.div
+					className="home-info-container"
+					initial={{ opacity: 0, y: 30 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+				>
 					<h1 className="home-info-name">
 						{name.concat(" ").concat(lastname)}
 					</h1>
@@ -41,7 +52,7 @@ export const HomeComponent = ({ name, lastname }) => {
 						</a>
 					</div>
 					<SocialPlate />
-				</div>
+				</motion.div>
 			</div>
 		</section>
 	);

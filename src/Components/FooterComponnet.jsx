@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Mail, ArrowBigUp } from "lucide-react";
 import { NamePlate } from "./UI/NamePlate";
 import { SocialPlate } from "./UI/SocialPlate";
@@ -5,7 +6,13 @@ import { SocialPlate } from "./UI/SocialPlate";
 export const FooterComponnet = ({ name, lastname }) => {
 	return (
 		<footer className="footer">
-			<div className="footer-wrapper" data-reveal="up">
+			<motion.div
+				className="footer-wrapper"
+				initial={{ opacity: 0, y: 30 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true, margin: "-60px" }}
+				transition={{ duration: 0.6, ease: "easeOut" }}
+			>
 				<div className="footer-main">
 					<div className="footer-personal-info">
 						<NamePlate name={name} lastname={lastname} />
@@ -53,7 +60,7 @@ export const FooterComponnet = ({ name, lastname }) => {
 						<ArrowBigUp />
 					</a>
 				</div>
-			</div>
+			</motion.div>
 		</footer>
 	);
 };

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { SkillCard } from "./UI/SkillCard";
 
 export const SkillsComponent = () => {
@@ -28,15 +29,20 @@ export const SkillsComponent = () => {
 
 	return (
 		<section id="skills" className="section">
-			<div className="section-title-container" data-reveal="up">
+			<motion.div
+				className="section-title-container"
+				initial={{ opacity: 0, y: 30 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true, margin: "-60px" }}
+				transition={{ duration: 0.6, ease: "easeOut" }}
+			>
 				<h2 className="section-title">Stack Tecnologico</h2>
-			</div>
+			</motion.div>
 			<div className="skills-card-container">
 				{skills.map((s, i) => (
 					<SkillCard
 						key={s.id}
-						data-reveal="up"
-						style={{ transitionDelay: `${i * 0.15}s` }}
+						index={i}
 						title={s.title}
 						stack={s.stack}
 					/>

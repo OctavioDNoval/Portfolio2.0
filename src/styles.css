@@ -11,12 +11,19 @@
     --alt-color-opacity : rgba(57, 73, 143, 0.6);
     --border-grey-color : rgba(92, 92, 92, 0.623);
     --background-card-color: rgb(18, 20, 23);
+    --bg-deep: #05060a;
+    --bg-surface: #0a0d16;
+    --accent-violet: #7c4dff;
+    --accent-cyan: #22d3ee;
+    --bg-accent-1: rgba(48, 140, 227, 0.35);
+    --bg-accent-2: rgba(124, 77, 255, 0.28);
+    --bg-accent-3: rgba(57, 73, 143, 0.4);
 }
 
 html{
     font-size: 62.5%;
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
 }
 
@@ -34,11 +41,80 @@ body{
     font-style: normal;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
+    background-color: var(--bg-deep);
+    color: #fff;
+}
+
+::selection {
+    background: var(--primary-color);
+    color: #fff;
 }
 
 #root {
-    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+/*---------------------------ANIMATED BACKGROUND---------------------------*/
+
+.animated-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #0b1226 0%, var(--bg-deep) 55%);
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    will-change: transform;
+    animation: blob-drift 26s ease-in-out infinite;
+}
+
+.bg-blob:nth-child(2) {
+    animation-duration: 34s;
+    animation-delay: -6s;
+}
+
+.bg-blob:nth-child(3) {
+    animation-duration: 30s;
+    animation-delay: -12s;
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+}
+
+.bg-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+}
+
+@keyframes blob-drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(60px, -40px) scale(1.15); }
+    66%  { transform: translate(-40px, 50px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-blob {
+        animation: none;
+    }
 }
 
 .section{
@@ -829,154 +905,7 @@ header{
 
 /*---------------------------SCROLL REVEAL ANIMATIONS---------------------------*/
 
-[data-reveal] {
-	opacity: 0;
-}
-
-[data-reveal].reveal-visible {
-	animation: reveal-up 0.8s ease-out forwards;
-}
-
-[data-reveal="down"].reveal-visible {
-	animation-name: reveal-down;
-}
-
-[data-reveal="left"].reveal-visible {
-	animation-name: reveal-left;
-}
-
-[data-reveal="right"].reveal-visible {
-	animation-name: reveal-right;
-}
-
-[data-reveal="scale"].reveal-visible {
-	animation-name: reveal-scale;
-}
-
-@keyframes reveal-up {
-	from {
-		opacity: 0;
-		transform: translateY(60px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes reveal-down {
-	from {
-		opacity: 0;
-		transform: translateY(-60px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes reveal-left {
-	from {
-		opacity: 0;
-		transform: translateX(-60px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes reveal-right {
-	from {
-		opacity: 0;
-		transform: translateX(60px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes reveal-scale {
-	from {
-		opacity: 0;
-		transform: scale(0.8);
-	}
-	to {
-		opacity: 1;
-		transform: scale(1);
-	}
-}
-
-@media screen and (max-width: 760px) {
-	@keyframes reveal-up {
-		from {
-			opacity: 0;
-			transform: translateY(30px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes reveal-down {
-		from {
-			opacity: 0;
-			transform: translateY(-30px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes reveal-left {
-		from {
-			opacity: 0;
-			transform: translateX(-30px);
-		}
-		to {
-			opacity: 1;
-			transform: translateX(0);
-		}
-	}
-
-	@keyframes reveal-right {
-		from {
-			opacity: 0;
-			transform: translateX(30px);
-		}
-		to {
-			opacity: 1;
-			transform: translateX(0);
-		}
-	}
-
-	@keyframes reveal-scale {
-		from {
-			opacity: 0;
-			transform: scale(0.9);
-		}
-		to {
-			opacity: 1;
-			transform: scale(1);
-		}
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	header,
-	.navBar,
-	.navBar-list_item {
-		transition: none;
-	}
-
-	[data-reveal] {
-		opacity: 1;
-		animation: none;
-	}
-}
+/* (migradas a framer-motion) */
 
 /*---------------------------KEYFRAMES---------------------------*/
 

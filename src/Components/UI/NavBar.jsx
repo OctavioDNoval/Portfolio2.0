@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 export const NavBar = ({ isOpen, onClose }) => {
 	const [activeSection, setActiveSection] = useState("inicio");
@@ -48,16 +49,36 @@ export const NavBar = ({ isOpen, onClose }) => {
 						if (onClose) onClose();
 					}}
 				>
-					<li className={getItemClass("inicio")}>Inicio</li>
+					<li className={getItemClass("inicio")}>
+						{activeSection === "inicio" && (
+							<motion.span className="nav-pill" layoutId="nav-pill" />
+						)}
+						Inicio
+					</li>
 				</a>
 				<a href="#projects" onClick={(e) => handleScroll(e, "projects")}>
-					<li className={getItemClass("projects")}>Proyectos</li>
+					<li className={getItemClass("projects")}>
+						{activeSection === "projects" && (
+							<motion.span className="nav-pill" layoutId="nav-pill" />
+						)}
+						Proyectos
+					</li>
 				</a>
 				<a href="#skills" onClick={(e) => handleScroll(e, "skills")}>
-					<li className={getItemClass("skills")}>Habilidades</li>
+					<li className={getItemClass("skills")}>
+						{activeSection === "skills" && (
+							<motion.span className="nav-pill" layoutId="nav-pill" />
+						)}
+						Habilidades
+					</li>
 				</a>
 				<a href="#contact" onClick={(e) => handleScroll(e, "contact")}>
-					<li className={getItemClass("contact")}>Contacto</li>
+					<li className={getItemClass("contact")}>
+						{activeSection === "contact" && (
+							<motion.span className="nav-pill" layoutId="nav-pill" />
+						)}
+						Contacto
+					</li>
 				</a>
 			</ul>
 		</nav>

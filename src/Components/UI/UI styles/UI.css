@@ -94,28 +94,39 @@ button {
 }
 
 .navBar-list_item {
-	list-style-type: none;
-	font-weight: 600;
-	color: white;
-	padding: 8px 16px;
-	border-radius: 16px;
-	transition: all 0.3s ease;
-	user-select: none;
-	cursor: pointer;
+  list-style-type: none;
+  font-weight: 600;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 16px;
+  transition: color 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
 }
 
 .navBar-list_item.active {
-	text-decoration: underline;
-	text-decoration-thickness: 3px;
-	text-underline-offset: 6px;
-	font-weight: 800;
-	color: var(--primary-color);
+  font-weight: 700;
+  color: white;
+}
+
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--primary-color), var(--alt-color));
+  box-shadow: 0 0 18px 1px var(--alt-color-opacity);
+  z-index: -1;
 }
 
 .navBar-list_item:hover {
-	background-color: white;
-	color: var(--primary-color);
-	transform: translateY(-2px);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.navBar-list_item.active:hover {
+  color: white;
 }
 
 
@@ -172,7 +183,6 @@ button {
 	}
 
 	.navBar-list_item.active {
-		background-color: var(--primary-color);
 		color: white;
 		text-decoration: none;
 	}
@@ -205,23 +215,29 @@ button {
 /*-----------------------------------PROJECT CARDS STYLES-----------------------------------*/
 
 .project-card {
-    outline: 2px solid var(--alt-color-opacity);
+    border: 2px solid transparent;
     height: auto; 
     min-height: 400px; 
     flex: 1 1 calc(33.3% - 32px);
     max-width: calc(33.3% - 32px);
     border-radius: 24px;
     overflow: hidden;
-    background-color: var(--background-card-color);
-    transition: all 0.2s ease-out;
+    background:
+        linear-gradient(var(--background-card-color), var(--background-card-color)) padding-box,
+        linear-gradient(120deg, rgba(48, 140, 227, 0.8), rgba(124, 77, 255, 0.55), rgba(34, 211, 238, 0.7), rgba(48, 140, 227, 0.8)) border-box;
+    background-size: 100% 100%, 300% 300%;
+    background-position: 0 0, 0% 0%;
+    animation: border-pan 6s linear infinite;
+    transition: box-shadow 0.3s ease-out;
     display: flex;
     flex-direction: column;
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
 
 .project-card:hover{
-    outline: 4px solid var(--primary-color);
-    transform: scale(1.05);
-    box-shadow: 0 0 50px 3px var(--primary-color);
+    box-shadow: 0 0 50px 4px var(--primary-color);
 }
 
 .project-card:hover .card-title{
@@ -230,6 +246,27 @@ button {
 
 .project-card:hover .card-img{
     transform: scale(1.15);
+}
+
+@keyframes border-pan {
+    to { background-position: 0 0, 300% 0; }
+}
+
+.project-card-spotlight {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 6;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(circle, rgba(48, 140, 227, 0.22), transparent 70%);
+}
+
+.project-card:hover .project-card-spotlight {
+    opacity: 1;
 }
 
 .card-info {
@@ -245,6 +282,23 @@ button {
     min-height: 200px;
     overflow: hidden;
     flex-shrink: 0; 
+    position: relative;
+}
+
+.card-img-shine {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    z-index: 4;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.card-img-container:hover .card-img-shine {
+    left: 125%;
 }
 
 .card-img{
@@ -356,6 +410,8 @@ button {
         flex: 1 1 100%;
         max-width: 100%;
         min-height: 350px;
+        position: sticky;
+        top: 88px;
     }
     
     .card-img-container {

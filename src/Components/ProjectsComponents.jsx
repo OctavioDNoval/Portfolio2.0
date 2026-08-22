@@ -1,7 +1,10 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ProjectCard } from "./UI/ProjectCard";
+import { ProjectModal } from "./UI/ProjectModal";
 
 export const ProjectsComponents = () => {
+	const [selected, setSelected] = useState(null);
 	const projects = [
 		{
 			id: 2,
@@ -73,16 +76,24 @@ export const ProjectsComponents = () => {
 				{projects.map((p, i) => (
 					<ProjectCard
 						key={p.id}
+						id={p.id}
 						index={i}
 						title={p.title}
-						techStack={p.techStack}
 						image={p.image}
-						gitUrl={p.gitUrl}
-						liveUrl={p.liveUrl}
-						desc={p.desc}
+						techStack={p.techStack}
+						onOpen={() => setSelected(p)}
 					/>
 				))}
 			</div>
+			<AnimatePresence>
+				{selected && (
+					<ProjectModal
+						key="project-modal"
+						project={selected}
+						onClose={() => setSelected(null)}
+					/>
+				)}
+			</AnimatePresence>
 		</section>
 	);
 };

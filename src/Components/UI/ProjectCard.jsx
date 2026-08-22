@@ -1,17 +1,8 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, Link } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-export const ProjectCard = ({
-	title,
-	techStack,
-	image,
-	gitUrl,
-	liveUrl,
-	desc,
-	index = 0,
-}) => {
-	const hasLiveUrl = liveUrl && liveUrl.trim() !== "";
+export const ProjectCard = ({ id, title, image, techStack, index = 0, onOpen }) => {
 	const ref = useRef(null);
 
 	const mx = useMotionValue(0.5);
@@ -41,6 +32,17 @@ export const ProjectCard = ({
 		my.set(0.5);
 	};
 
+	const handleOpen = () => {
+		onOpen?.();
+	};
+
+	const handleKeyDown = (e) => {
+		if (e.key === "Enter" || e.key === " ") {
+			e.preventDefault();
+			handleOpen();
+		}
+	};
+
 	return (
 		<motion.article
 			ref={ref}
@@ -48,6 +50,10 @@ export const ProjectCard = ({
 			style={{ rotateX, rotateY, transformPerspective: 1000 }}
 			onMouseMove={handleMouseMove}
 			onMouseLeave={reset}
+			onClick={handleOpen}
+			onKeyDown={handleKeyDown}
+			role="button"
+			tabIndex={0}
 			initial={{ opacity: 0, y: 40 }}
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, margin: "-60px" }}
@@ -57,33 +63,20 @@ export const ProjectCard = ({
 				className="project-card-spotlight"
 				style={{ left: spotX, top: spotY }}
 			/>
-			<div className="card-img-container">
+			<motion.div className="card-img-container" layoutId={`project-image-${id}`}>
 				<div className="card-img-shine" />
 				<img src={image} alt={title} className="card-img" />
-			</div>
+			</motion.div>
 			<div className="card-info">
 				<h3 className="card-title">{title}</h3>
-				<p className="card-desc">{desc}</p>
-				<div className="card-tech-stack-container">
-					{techStack.map((t, i) => (
-						<p key={i} className="card-tech">
-							{t}
-						</p>
-					))}
-				</div>
-				<div className="card-a-container">
-					<a href={gitUrl} className="card-a card-github">
-						<Github size={24} />
-						GitHub
-					</a>
-					<a
-						href={hasLiveUrl ? liveUrl : ""}
-						className={`card-a card-link ${hasLiveUrl ? "" : "disabled"}`}
-						onClick={hasLiveUrl ? undefined : (e) => e.preventDefault()}
-					>
-						<Link size={24} />
-						Link
-					</a>
+				<div className="card-footer">
+					<span className="card-tech-count">
+						{techStack.length} tecnologías
+					</span>
+					<span className="card-open">
+						Ver detalles
+						<ChevronDown size={16} />
+					</span>
 				</div>
 			</div>
 		</motion.article>

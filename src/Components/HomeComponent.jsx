@@ -18,9 +18,13 @@ export const HomeComponent = ({ name, lastname }) => {
 					</h1>
 					<h2 className="home-role">Desarrollador Full Stack</h2>
 					<p className="home-bio">
-						Estudiante de la T.U.P. (Tecnicatura Universitaria en Programación)
-						en la U.T.N. Desarrollo proyectos con tecnologías como C, Java, SQL,
-						HTML, CSS, JavaScript y React.
+						Técnico Universitario en Programación (UTN Mar del Plata) y
+						desarrollador full stack, especializado en Java, Spring Boot y React.
+						Actualmente trabajo en un proyecto de visión artificial, desarrollando
+						servicios de detección de objetos en video. También tengo conocimientos
+						de infraestructura y DevOps, con Docker y Kubernetes para contenerizar,
+						desplegar y orquestar aplicaciones. Completan mi stack SQL, JavaScript,
+						HTML, CSS y C.
 					</p>
 					<p className="home-caption">
 						Destaco el trabajo en equipo... excepto por este :)

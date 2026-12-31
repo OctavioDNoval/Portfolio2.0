@@ -25,7 +25,7 @@ export const FooterComponnet = ({ name, lastname }) => {
 						<SocialPlate />
 					</div>
 					<div className="footer-fast-nav">
-						<h4>Navegacion Rapida</h4>
+						<h4>Navegación Rápida</h4>
 						<ul>
 							<li>
 								<a href="#">Inicio</a>
@@ -37,25 +37,25 @@ export const FooterComponnet = ({ name, lastname }) => {
 								<a href="#skills">Habilidades</a>
 							</li>
 							<li>
-								<a href="#concat">Contacto</a>
+								<a href="#contact">Contacto</a>
 							</li>
 						</ul>
 					</div>
 					<div className="footer-contact-a">
-						<h4>Hablamos?</h4>
+						<h4>¿Hablamos?</h4>
 						<p>
 							Siempre abierto a nuevas oportunidades y colaboraciones
 							interesantes.
 						</p>
-						<a href="#concat">
+						<a href="#contact">
 							<Mail />
-							<p>Iniciar conversacion</p>
+							<p>Iniciar conversación</p>
 						</a>
 					</div>
 				</div>
 
 				<div className="footer-copy">
-					<p>© 2025 Octavio Noval. Hecho con React.js & JavaScript</p>
+					<p>© {new Date().getFullYear()} {name} {lastname}. Hecho con React.js & JavaScript</p>
 					<a href="#">
 						<ArrowBigUp />
 					</a>

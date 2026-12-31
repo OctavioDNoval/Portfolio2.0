@@ -13,7 +13,7 @@ export const ContactComponent = () => {
 				viewport={{ once: true, margin: "-60px" }}
 				transition={{ duration: 0.6, ease: "easeOut" }}
 			>
-				<h2 className="section-title">Contactame!</h2>
+				<h2 className="section-title">¡Contactame!</h2>
 			</motion.div>
 			<div className="contact-cards-section ">
 				<motion.div
@@ -47,7 +47,9 @@ export const ContactComponent = () => {
 								</div>
 								<div className="contact-info">
 									<h4>Email</h4>
-									<p>odnr2004@gmail.com</p>
+									<p>
+										<a href="mailto:odnr2004@gmail.com">odnr2004@gmail.com</a>
+									</p>
 								</div>
 							</li>
 
@@ -56,8 +58,10 @@ export const ContactComponent = () => {
 									<Phone />
 								</div>
 								<div className="contact-info">
-									<h4>Telefono</h4>
-									<p>+54 223 591 3715</p>
+									<h4>Teléfono</h4>
+									<p>
+										<a href="tel:+5492235913715">+54 9 223 591 3715</a>
+									</p>
 								</div>
 							</li>
 
@@ -66,14 +70,14 @@ export const ContactComponent = () => {
 									<MapPin />
 								</div>
 								<div className="contact-info">
-									<h4>Ubicacion</h4>
+									<h4>Ubicación</h4>
 									<p>Mar del Plata, Buenos Aires, Argentina</p>
 								</div>
 							</li>
 						</ul>
 					</div>
 					<div className="social-card card-hover">
-						<h3 className="contact-info-title">Sigueme en redes</h3>
+						<h3 className="contact-info-title">Seguime en redes</h3>
 						<SocialPlate />
 					</div>
 

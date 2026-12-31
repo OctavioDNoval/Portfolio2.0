@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SkillCard } from "./UI/SkillCard";
@@ -43,6 +43,7 @@ export const SkillsComponent = () => {
 	const n = skills.length;
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
+	const sectionRef = useRef(null);
 	const reduceMotion = useReducedMotion();
 	const { isMobile } = useMedia();
 
@@ -55,6 +56,15 @@ export const SkillsComponent = () => {
 
 	useEffect(() => {
 		const onKey = (e) => {
+			// Ignore keys while typing or while another overlay (e.g. modal) is open
+			const tag = e.target?.tagName;
+			if (tag === "INPUT" || tag === "TEXTAREA" || e.target?.isContentEditable) return;
+			if (document.body.style.overflow === "hidden") return;
+
+			// Only react when the skills section is visible
+			const rect = sectionRef.current?.getBoundingClientRect();
+			if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) return;
+
 			if (e.key === "ArrowLeft") paginate(-1);
 			if (e.key === "ArrowRight") paginate(1);
 		};
@@ -78,7 +88,7 @@ export const SkillsComponent = () => {
 	};
 
 	return (
-		<section id="skills" className="section">
+		<section id="skills" className="section" ref={sectionRef}>
 			<motion.div
 				className="section-title-container"
 				initial={{ opacity: 0, y: 30 }}

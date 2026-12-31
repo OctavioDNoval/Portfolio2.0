@@ -89,12 +89,16 @@ button {
 	font-size: 1.4rem;
 }
 
+.navBar-list li {
+	list-style-type: none;
+}
+
 .navBar-list a {
 	text-decoration: none;
 }
 
 .navBar-list_item {
-  list-style-type: none;
+  display: block;
   font-weight: 600;
   color: white;
   padding: 8px 16px;
@@ -161,6 +165,7 @@ button {
 		gap: 0;
 	}
 
+    .navBar-list li,
     .navBar-list a {
 		width: 100%;
 		text-align: center;
